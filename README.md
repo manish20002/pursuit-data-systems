@@ -1,64 +1,37 @@
-# pursuit
+# Pursuit Data Systems India Private Limited — Corporate Website
+## About the Company
 
-A modern multi-page website for Pursuit Data Systems built with Vue 3 and Vite.
+Headquartered in Gandhinagar, Hyderabad, Telangana, **Pursuit Data Systems India Private Limited** (`CIN: U72900TG2016PTC113454`) provides integrated workforce, payroll, and software services to enterprises across India.
 
-## Recommended IDE Setup
+### Core Services
+- **IT Staffing & Talent Acquisition:** Sourcing and placing technical consultants for contract, temporary, and permanent roles.
+- **Payroll & Back-Office Management:** End-to-end salary disbursements, statutory compliance, leave administration, and HR outsourcing.
+- **Software & IT Services:** Custom application development, website maintenance, technical consulting, and digital support.
+- **Corporate Training & Consulting:** Workforce skill development and operational process consulting.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+### Scope & Operational Focus
+- **Market Focus:** Primarily supports domestic businesses and enterprise operations across India.
+- **Infrastructure Note:** Specializes in workforce deployment, software services, and IT consulting rather than owning or operating physical cloud data centers.
 
-## Recommended Browser Setup
+## Corporate Details
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+| Attribute | Details |
+| :--- | :--- |
+| **Legal Name** | Pursuit Data Systems India Private Limited |
+| **CIN** | `U72900TG2016PTC113454` |
+| **Incorporated** | December 16, 2016 (RoC Hyderabad) |
+| **Registered Office** | 1-3-183/40/70/3, SBI Colony, Gandhinagar, Hyderabad, Telangana – 500080 |
+| **Leadership** | Thakur Sanjeev Kumar Singh, Neeta Kumari Thakur |
 
-## Type Support for `.vue` Imports in TS
+---
 
-TypeScript cannot handle type information for `.vue` imports by default, so we replace the `tsc` CLI with `vue-tsc` for type checking. In editors, we need [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) to make the TypeScript language service aware of `.vue` types.
+## Website Overview
 
-## Customize configuration
+This repository contains the source code and assets for the company's public-facing website, designed to present corporate information, service offerings, and contact channels for clients and job seekers.
 
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-## Contact Form Delivery
-
-The Contact Us form is ready to use once a submission endpoint is configured. Until then,
-the Send Enquiry button stays disabled and the form does not send or store submissions.
-
-1. Copy `.env.example` to `.env.local`.
-2. Set `VITE_CONTACT_ENDPOINT` to your deployed HTTPS endpoint.
-3. Rebuild and deploy the site.
-
-The endpoint should accept a JSON `POST` with `name`, `email`, `company`, `service`, and
-`message` fields, and return a successful HTTP status when the submission is accepted.
-For a cross-origin endpoint, configure CORS to allow the website's origin. Never put
-private API keys or secrets in `VITE_` variables; they are included in browser code.
-
-## GitHub Pages
-
-Every push to `main` builds and deploys the site using GitHub Actions:
-[https://manish20002.github.io/pursuit-data-systems/](https://manish20002.github.io/pursuit-data-systems/).
-
-The production build uses the repository's Pages path, while local development continues
-to use the root path.
+### Key Pages & Sections
+- **Home:** Hero overview, core value proposition, and quick service highlights.
+- **About Us:** Company background, mission, operational scope, and leadership details.
+- **Services:** Detailed breakdown of IT staffing, payroll outsourcing, software development, and corporate training.
+- **Careers / Talent:** Information for IT consultants and candidates looking for placement opportunities.
+- **Contact:** Registered office location in Hyderabad, inquiry form, and direct business contact details.
