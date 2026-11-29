@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
+const siteBase = import.meta.env.BASE_URL
+
 type ProjectCategory = 'Technology' | 'Operations' | 'People'
 
 const projects: {
@@ -99,7 +101,7 @@ const visibleProjects = computed(() =>
             <h2>{{ project.title }}</h2>
             <p>{{ project.description }}</p>
           </div>
-          <a href="/contact.html" class="project-link" :aria-label="`Ask us about ${project.title}`">
+          <a :href="`${siteBase}contact.html`" class="project-link" :aria-label="`Ask us about ${project.title}`">
             <span aria-hidden="true">↗</span>
           </a>
         </article>
@@ -110,7 +112,7 @@ const visibleProjects = computed(() =>
     <section class="projects-cta">
       <div class="section-wrap projects-cta-inner">
         <p>Have something specific in mind?</p>
-        <a class="button button-dark" href="/contact.html">Let’s talk about it <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" :href="`${siteBase}contact.html`">Let’s talk about it <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </div>

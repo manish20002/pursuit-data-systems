@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const siteBase = import.meta.env.BASE_URL
+</script>
+
 <template>
   <div>
     <section class="subpage-hero section-wrap">
@@ -29,7 +33,7 @@
             Incorporated in Hyderabad, Telangana, on December 16, 2016, Pursuit is an Indian
             private limited company with its registered office in Gandhinagar, Hyderabad.
           </p>
-          <a class="text-link" href="/projects.html">See our service areas <span aria-hidden="true">↗</span></a>
+          <a class="text-link" :href="`${siteBase}projects.html`">See our service areas <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -149,7 +153,7 @@
     <section class="about-cta">
       <div class="section-wrap about-cta-inner">
         <div><span class="section-index">LET’S BUILD SOMETHING BETTER</span><h2>Tell us what you’re working on.</h2></div>
-        <a class="button button-dark" href="/contact.html">Contact us <span aria-hidden="true">↗</span></a>
+        <a class="button button-dark" :href="`${siteBase}contact.html`">Contact us <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </div>

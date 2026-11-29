@@ -1,3 +1,7 @@
+<script setup lang="ts">
+const siteBase = import.meta.env.BASE_URL
+</script>
+
 <template>
   <div>
     <section class="hero section-wrap">
@@ -9,10 +13,10 @@
           thoughtfully run operations.
         </p>
         <div class="hero-actions">
-          <a class="button button-dark" href="/projects.html">
+          <a class="button button-dark" :href="`${siteBase}projects.html`">
             Explore what we do <span aria-hidden="true">↗</span>
           </a>
-          <a class="text-link" href="/about.html">
+          <a class="text-link" :href="`${siteBase}about.html`">
             Get to know us <span aria-hidden="true">↗</span>
           </a>
         </div>
@@ -32,7 +36,7 @@
           <circle cx="442" cy="374" r="4" /><circle cx="122" cy="382" r="4" />
         </svg>
         <div class="art-center">
-          <img src="/logo_pursuit.jpeg" alt="" />
+          <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" />
           <span>BUILT AROUND<br />YOUR BUSINESS</span>
         </div>
         <div class="art-card art-card-tech">
@@ -63,7 +67,7 @@
             Pursuit Data Systems India Private Limited brings technology, staffing and HR support,
             and business operations together to help businesses meet their day-to-day needs.
           </p>
-          <a class="text-link" href="/about.html">More about Pursuit <span aria-hidden="true">↗</span></a>
+          <a class="text-link" :href="`${siteBase}about.html`">More about Pursuit <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -74,24 +78,24 @@
           <div class="eyebrow"><span class="eyebrow-dot"></span> WHAT WE DO</div>
           <h2>Different strengths.<br /><span>One connected team.</span></h2>
         </div>
-        <a class="text-link" href="/projects.html">Explore our services <span aria-hidden="true">↗</span></a>
+        <a class="text-link" :href="`${siteBase}projects.html`">Explore our services <span aria-hidden="true">↗</span></a>
       </div>
       <div class="home-services-grid">
-        <a href="/projects.html" class="home-service-card service-tech">
+        <a :href="`${siteBase}projects.html`" class="home-service-card service-tech">
           <div class="home-service-top"><span class="home-service-icon">⌘</span><span>01</span></div>
           <span class="home-service-category">TECHNOLOGY</span>
           <h3>IT & computer-related services</h3>
           <p>Practical technology and computer-related support for business needs.</p>
           <span class="home-service-link">Explore services <span aria-hidden="true">↗</span></span>
         </a>
-        <a href="/projects.html" class="home-service-card service-people">
+        <a :href="`${siteBase}projects.html`" class="home-service-card service-people">
           <div class="home-service-top"><span class="home-service-icon">＋</span><span>02</span></div>
           <span class="home-service-category">PEOPLE</span>
           <h3>Staffing & HR support</h3>
           <p>Recruitment, staffing and HR outsourcing to support your team.</p>
           <span class="home-service-link">Explore services <span aria-hidden="true">↗</span></span>
         </a>
-        <a href="/projects.html" class="home-service-card service-operations">
+        <a :href="`${siteBase}projects.html`" class="home-service-card service-operations">
           <div class="home-service-top"><span class="home-service-icon">◎</span><span>03</span></div>
           <span class="home-service-category">OPERATIONS</span>
           <h3>Payroll & back-office operations</h3>
@@ -107,7 +111,7 @@
           <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> BASED IN HYDERABAD</div>
           <h2>Let’s find a better<br />way forward.</h2>
         </div>
-        <a class="button button-light" href="/contact.html">Get in touch <span aria-hidden="true">↗</span></a>
+        <a class="button button-light" :href="`${siteBase}contact.html`">Get in touch <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </div>
