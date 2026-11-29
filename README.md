@@ -1,7 +1,7 @@
 # Pursuit Data Systems India Private Limited — Corporate Website
 ## About the Company
 
-Headquartered in Gandhinagar, Hyderabad, Telangana, **Pursuit Data Systems India Private Limited** (`CIN: U72900TG2016PTC113454`) provides integrated workforce, payroll, and software services to enterprises across India.
+Headquartered in Gandhinagar, Hyderabad, Telangana, **Pursuit Data Systems India Private Limited** provides integrated workforce, payroll, and software services to enterprises across India.
 
 ### Core Services
 - **IT Staffing & Talent Acquisition:** Sourcing and placing technical consultants for contract, temporary, and permanent roles.
@@ -12,18 +12,6 @@ Headquartered in Gandhinagar, Hyderabad, Telangana, **Pursuit Data Systems India
 ### Scope & Operational Focus
 - **Market Focus:** Primarily supports domestic businesses and enterprise operations across India.
 - **Infrastructure Note:** Specializes in workforce deployment, software services, and IT consulting rather than owning or operating physical cloud data centers.
-
-## Corporate Details
-
-| Attribute | Details |
-| :--- | :--- |
-| **Legal Name** | Pursuit Data Systems India Private Limited |
-| **CIN** | `U72900TG2016PTC113454` |
-| **Incorporated** | December 16, 2016 (RoC Hyderabad) |
-| **Registered Office** | 1-3-183/40/70/3, SBI Colony, Gandhinagar, Hyderabad, Telangana – 500080 |
-| **Leadership** | Thakur Sanjeev Kumar Singh, Neeta Kumari Thakur |
-
----
 
 ## Website Overview
 
