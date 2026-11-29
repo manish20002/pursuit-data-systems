@@ -5,11 +5,13 @@ import ContactPage from './pages/ContactPage.vue'
 import HomePage from './pages/HomePage.vue'
 import ProjectsPage from './pages/ProjectsPage.vue'
 
+const siteBase = import.meta.env.BASE_URL
+
 const navigation = [
-  { label: 'Home', href: '/', page: 'home' },
-  { label: 'About us', href: '/about.html', page: 'about' },
-  { label: 'Projects', href: '/projects.html', page: 'projects' },
-  { label: 'Contact us', href: '/contact.html', page: 'contact' },
+  { label: 'Home', href: siteBase, page: 'home' },
+  { label: 'About us', href: `${siteBase}about.html`, page: 'about' },
+  { label: 'Projects', href: `${siteBase}projects.html`, page: 'projects' },
+  { label: 'Contact us', href: `${siteBase}contact.html`, page: 'contact' },
 ]
 
 const page = computed(() => {
@@ -48,8 +50,8 @@ onMounted(() => {
 <template>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" href="/" aria-label="Pursuit Data Systems — home">
-        <img src="/logo_pursuit.jpeg" alt="" class="brand-mark" />
+      <a class="brand" :href="siteBase" aria-label="Pursuit Data Systems — home">
+        <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" class="brand-mark" />
         <span class="brand-name">Pursuit Data Systems<span>.</span></span>
       </a>
 
@@ -74,7 +76,7 @@ onMounted(() => {
         >
           {{ item.label }}
         </a>
-        <a class="nav-cta" href="/contact.html" @click="menuOpen = false">
+        <a class="nav-cta" :href="`${siteBase}contact.html`" @click="menuOpen = false">
           Let’s talk <span aria-hidden="true">↗</span>
         </a>
       </nav>
@@ -113,12 +115,12 @@ onMounted(() => {
 
     <footer class="site-footer">
       <div class="section-wrap footer-main">
-        <a class="brand footer-brand" href="/" aria-label="Pursuit Data Systems — home">
-          <img src="/logo_pursuit.jpeg" alt="" class="brand-mark" />
+        <a class="brand footer-brand" :href="siteBase" aria-label="Pursuit Data Systems — home">
+          <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" class="brand-mark" />
           <span class="brand-name">Pursuit Data Systems<span>.</span></span>
         </a>
         <p>Better business, by design.</p>
-        <a class="back-to-top" href="/">Back to home ↑</a>
+        <a class="back-to-top" :href="siteBase">Back to home ↑</a>
       </div>
       <div class="section-wrap footer-bottom">
         <span>© {{ new Date().getFullYear() }} Pursuit Data Systems India Private Limited</span>

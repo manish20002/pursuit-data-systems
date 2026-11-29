@@ -1,6 +1,6 @@
 # pursuit
 
-This template should help get you started developing with Vue 3 in Vite.
+A modern multi-page website for Pursuit Data Systems built with Vue 3 and Vite.
 
 ## Recommended IDE Setup
 
@@ -54,3 +54,11 @@ The endpoint should accept a JSON `POST` with `name`, `email`, `company`, `servi
 `message` fields, and return a successful HTTP status when the submission is accepted.
 For a cross-origin endpoint, configure CORS to allow the website's origin. Never put
 private API keys or secrets in `VITE_` variables; they are included in browser code.
+
+## GitHub Pages
+
+Every push to `main` builds and deploys the site using GitHub Actions:
+[https://manish20002.github.io/pursuit-data-systems/](https://manish20002.github.io/pursuit-data-systems/).
+
+The production build uses the repository's Pages path, while local development continues
+to use the root path.
