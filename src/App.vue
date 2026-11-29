@@ -1,0 +1,129 @@
+<script setup lang="ts">
+import { computed, onMounted, ref } from 'vue'
+import AboutPage from './pages/AboutPage.vue'
+import ContactPage from './pages/ContactPage.vue'
+import HomePage from './pages/HomePage.vue'
+import ProjectsPage from './pages/ProjectsPage.vue'
+
+const navigation = [
+  { label: 'Home', href: '/', page: 'home' },
+  { label: 'About us', href: '/about.html', page: 'about' },
+  { label: 'Projects', href: '/projects.html', page: 'projects' },
+  { label: 'Contact us', href: '/contact.html', page: 'contact' },
+]
+
+const page = computed(() => {
+  const path = window.location.pathname.toLowerCase()
+  if (path.endsWith('/about.html')) return 'about'
+  if (path.endsWith('/projects.html')) return 'projects'
+  if (path.endsWith('/contact.html')) return 'contact'
+  return 'home'
+})
+
+const currentPage = computed(() => {
+  if (page.value === 'about') return AboutPage
+  if (page.value === 'projects') return ProjectsPage
+  if (page.value === 'contact') return ContactPage
+  return HomePage
+})
+
+const menuOpen = ref(false)
+const darkMode = ref(false)
+
+function setTheme() {
+  darkMode.value = !darkMode.value
+  document.documentElement.dataset.theme = darkMode.value ? 'dark' : 'light'
+  localStorage.setItem('pursuit-theme', darkMode.value ? 'dark' : 'light')
+}
+
+onMounted(() => {
+  const savedTheme = localStorage.getItem('pursuit-theme')
+  darkMode.value =
+    savedTheme === 'dark' ||
+    (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
+  document.documentElement.dataset.theme = darkMode.value ? 'dark' : 'light'
+})
+</script>
+
+<template>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Pursuit Data Systems — home">
+        <img src="/logo_pursuit.jpeg" alt="" class="brand-mark" />
+        <span class="brand-name">Pursuit Data Systems<span>.</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        :aria-expanded="menuOpen"
+        aria-label="Toggle navigation"
+        @click="menuOpen = !menuOpen"
+      >
+        <span></span><span></span>
+      </button>
+
+      <nav class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Main navigation">
+        <a
+          v-for="item in navigation"
+          :key="item.page"
+          :href="item.href"
+          :class="{ 'nav-active': page === item.page }"
+          :aria-current="page === item.page ? 'page' : undefined"
+          @click="menuOpen = false"
+        >
+          {{ item.label }}
+        </a>
+        <a class="nav-cta" href="/contact.html" @click="menuOpen = false">
+          Let’s talk <span aria-hidden="true">↗</span>
+        </a>
+      </nav>
+
+      <button
+        class="theme-toggle"
+        type="button"
+        :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+        :title="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+        @click="setTheme"
+      >
+        <svg v-if="!darkMode" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path
+            d="M20.1 15.6A8.3 8.3 0 0 1 8.4 3.9 8.3 8.3 0 1 0 20.1 15.6Z"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+          <path
+            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+    </header>
+
+    <main>
+      <component :is="currentPage" />
+    </main>
+
+    <footer class="site-footer">
+      <div class="section-wrap footer-main">
+        <a class="brand footer-brand" href="/" aria-label="Pursuit Data Systems — home">
+          <img src="/logo_pursuit.jpeg" alt="" class="brand-mark" />
+          <span class="brand-name">Pursuit Data Systems<span>.</span></span>
+        </a>
+        <p>Better business, by design.</p>
+        <a class="back-to-top" href="/">Back to home ↑</a>
+      </div>
+      <div class="section-wrap footer-bottom">
+        <span>© {{ new Date().getFullYear() }} Pursuit Data Systems India Private Limited</span>
+        <span>Hyderabad, Telangana, India</span>
+      </div>
+    </footer>
+  </div>
+</template>
