@@ -1045,16 +1045,7 @@ h3 {
   }
 }
 
-@media (max-width: 620px) {
-  html {
-    scroll-padding-top: 70px;
-  }
-
-  .section-wrap,
-  .site-header {
-    width: calc(100% - 38px);
-  }
-
+@media (max-width: 850px) {
   .site-header {
     height: 64px;
     padding: 0 11px;
@@ -1135,6 +1126,17 @@ h3 {
     align-self: stretch;
     justify-content: center;
     margin: 5px 0 0;
+  }
+}
+
+@media (max-width: 620px) {
+  html {
+    scroll-padding-top: 70px;
+  }
+
+  .section-wrap,
+  .site-header {
+    width: calc(100% - 38px);
   }
 
   .hero {
