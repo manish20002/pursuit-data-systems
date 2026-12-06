@@ -11,13 +11,6 @@ withDefaults(defineProps<{ heading?: string }>(), {
     <h3>{{ heading }}</h3>
     <div class="client-details-grid">
       <article v-for="client in clients" :key="client.name" class="client-details-card">
-        <img
-          v-if="client.logo"
-          class="client-details-logo"
-          :src="client.logo"
-          :alt="`${client.name} logo`"
-          loading="lazy"
-        />
         <h4 class="client-details-name">{{ client.name }}</h4>
         <div v-if="client.websites?.length" class="client-website-links">
           <a
