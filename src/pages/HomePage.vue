@@ -131,9 +131,18 @@ const siteBase = import.meta.env.BASE_URL
               v-for="client in clients"
               :key="client.name"
               class="client-marquee-card"
+              :class="{ 'has-client-logo': client.logo }"
             >
-              <span class="client-mark" aria-hidden="true">{{ client.name.charAt(0) }}</span>
-              <span>{{ client.name }}</span>
+              <img
+                v-if="client.logo"
+                class="client-logo-image"
+                :src="client.logo"
+                :alt="copy === 1 ? client.name : ''"
+              />
+              <template v-else>
+                <span class="client-mark" aria-hidden="true">{{ client.name.charAt(0) }}</span>
+                <span>{{ client.name }}</span>
+              </template>
             </div>
           </div>
         </div>
