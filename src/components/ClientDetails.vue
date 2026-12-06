@@ -19,17 +19,6 @@ withDefaults(defineProps<{ heading?: string }>(), {
           alt=""
         />
         <h4 class="client-details-name">{{ client.name }}</h4>
-        <div v-if="client.websites?.length" class="client-website-links">
-          <a
-            v-for="website in client.websites"
-            :key="website.href"
-            :href="website.href"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ website.label }}
-          </a>
-        </div>
       </article>
     </div>
   </div>

@@ -1847,17 +1847,6 @@ h3 {
   font-weight: 700;
 }
 
-.client-website-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 12px;
-  font-size: 12px;
-}
-
-.client-website-links a {
-  color: var(--blue);
-}
-
 @keyframes client-marquee {
   to {
     transform: translateX(-50%);
