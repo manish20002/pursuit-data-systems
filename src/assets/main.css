@@ -85,19 +85,19 @@
 .header-wave {
   position: absolute;
   z-index: 1;
-  top: 42px;
+  top: 82px;
   left: 0;
   width: 100%;
-  height: 145px;
+  height: 88px;
   pointer-events: none;
 }
 
 .header-wave-shadow {
-  fill: #26384a;
+  fill: color-mix(in srgb, var(--ink) 16%, var(--page));
 }
 
 .header-wave-fill {
-  fill: #fff;
+  fill: var(--page);
 }
 
 .brand {
@@ -1192,8 +1192,8 @@ h3 {
   }
 
   .header-wave {
-    top: 30px;
-    height: 112px;
+    top: 38px;
+    height: 76px;
   }
 
   .header-nav-row {
