@@ -3,7 +3,7 @@
 :root {
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   color: #20231f;
-  background: #faf9f6;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -11,7 +11,7 @@
   font-optical-sizing: auto;
   font-weight: 400;
 
-  --page: #faf9f6;
+  --page: #ffffff;
   --surface: #ffffff;
   --surface-soft: #f0efe9;
   --ink: #20231f;
@@ -50,13 +50,11 @@
 }
 
 html {
-  min-width: 360px;
   scroll-behavior: smooth;
   scroll-padding-top: 85px;
 }
 
 body {
-  min-width: 360px;
   min-height: 100vh;
   margin: 0;
   background: var(--page);

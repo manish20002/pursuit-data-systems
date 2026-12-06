@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import ClientDetails from '../components/ClientDetails.vue'
+import { immigrationServices } from '../data/services'
+
 const siteBase = import.meta.env.BASE_URL
 </script>
 
@@ -8,8 +11,8 @@ const siteBase = import.meta.env.BASE_URL
       <div class="eyebrow"><span class="eyebrow-dot"></span> ABOUT PURSUIT</div>
       <h1>Good work starts<br />with <span>good people.</span></h1>
       <p>
-        We’re Pursuit Data Systems India Private Limited, a Hyderabad-based company bringing
-        technology, people and business operations together.
+        We’re Pursuit Data Systems India Private Limited, a Hyderabad-based company providing
+        technology, staffing, business operations, and immigration and visa support.
       </p>
     </section>
 
@@ -26,8 +29,9 @@ const siteBase = import.meta.env.BASE_URL
           </p>
           <p>
             Pursuit Data Systems India Private Limited provides IT and computer-related services,
-            staffing and HR support, and business operations services. We focus on practical work
-            that helps businesses address their everyday needs and prepare for what comes next.
+            staffing and HR support, business operations services, and immigration and visa support.
+            We focus on practical work that helps businesses address their everyday needs and prepare
+            for what comes next.
           </p>
           <p>
             Incorporated in Hyderabad, Telangana, on December 16, 2016, Pursuit is an Indian
@@ -41,10 +45,10 @@ const siteBase = import.meta.env.BASE_URL
     <section class="about-work section-wrap">
       <div class="about-work-heading">
         <div class="eyebrow"><span class="eyebrow-dot"></span> 02 / WHAT THE COMPANY DOES</div>
-        <h2>Three areas of work.<br /><span>Clear, practical support.</span></h2>
+        <h2>Four areas of work.<br /><span>Clear, practical support.</span></h2>
         <p>
           Company information and business profiles describe Pursuit’s work across technology,
-          staffing and HR, and business operations.
+          staffing and HR, business operations, and immigration and visa support.
         </p>
       </div>
 
@@ -91,6 +95,16 @@ const siteBase = import.meta.env.BASE_URL
             <li>Back-office business support</li>
           </ul>
         </article>
+
+        <article class="work-card work-card-visa">
+          <div class="work-card-top"><span class="work-icon">✦</span><span>04</span></div>
+          <span class="work-category">IMMIGRATION & VISA SUPPORT</span>
+          <h3>Immigration & visa services</h3>
+          <p>Support with the visa and immigration services clients need.</p>
+          <ul>
+            <li v-for="service in immigrationServices" :key="service">{{ service }}</li>
+          </ul>
+        </article>
       </div>
 
       <p class="about-work-note">
@@ -104,12 +118,20 @@ const siteBase = import.meta.env.BASE_URL
       <div class="about-fact-grid">
         <article class="about-fact"><span>INCORPORATED</span><strong>2016</strong><p>December 16 · Hyderabad, India</p></article>
         <article class="about-fact"><span>COMPANY TYPE</span><strong>Private Limited</strong><p>Registered in Telangana, India</p></article>
-        <article class="about-fact"><span>OUR WORK</span><strong>Three areas</strong><p>Technology · People · Operations</p></article>
+        <article class="about-fact"><span>OUR WORK</span><strong>Four areas</strong><p>Technology · People · Operations · Immigration</p></article>
       </div>
       <div class="about-registration">
         <span>CORPORATE IDENTITY NUMBER</span>
         <strong>U72900TG2016PTC113454</strong>
       </div>
+    </section>
+
+    <section class="about-client-section">
+      <div class="section-wrap about-client-heading">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> CLIENT RELATIONSHIPS</div>
+        <h2>Our <span>clients.</span></h2>
+      </div>
+      <ClientDetails heading="Client directory" />
     </section>
 
     <section class="directors-section">

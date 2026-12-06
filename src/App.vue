@@ -50,63 +50,80 @@ onMounted(() => {
 <template>
   <div class="site-shell">
     <header class="site-header">
-      <a class="brand" :href="siteBase" aria-label="Pursuit Data Systems — home">
-        <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" class="brand-mark" />
-        <span class="brand-name">Pursuit Data Systems<span>.</span></span>
-      </a>
-
-      <button
-        class="menu-toggle"
-        type="button"
-        :aria-expanded="menuOpen"
-        aria-label="Toggle navigation"
-        @click="menuOpen = !menuOpen"
-      >
-        <span></span><span></span>
-      </button>
-
-      <nav class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Main navigation">
-        <a
-          v-for="item in navigation"
-          :key="item.page"
-          :href="item.href"
-          :class="{ 'nav-active': page === item.page }"
-          :aria-current="page === item.page ? 'page' : undefined"
-          @click="menuOpen = false"
+      <div class="header-blue">
+        <a class="brand" :href="siteBase" aria-label="Pursuit Data Systems — home">
+          <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" class="brand-mark" />
+        </a>
+        <div class="company-details">
+          <strong>PURSUIT DATA SYSTEMS INDIA PVT LTD</strong>
+          <span>CIN : U72900TG2016PTC113454</span>
+        </div>
+        <button
+          class="theme-toggle"
+          type="button"
+          :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+          :title="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
+          @click="setTheme"
         >
-          {{ item.label }}
-        </a>
-        <a class="nav-cta" :href="`${siteBase}contact.html`" @click="menuOpen = false">
-          Let’s talk <span aria-hidden="true">↗</span>
-        </a>
-      </nav>
+          <svg v-if="!darkMode" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M20.1 15.6A8.3 8.3 0 0 1 8.4 3.9 8.3 8.3 0 1 0 20.1 15.6Z"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
+            <path
+              d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
 
-      <button
-        class="theme-toggle"
-        type="button"
-        :aria-label="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
-        :title="darkMode ? 'Switch to light theme' : 'Switch to dark theme'"
-        @click="setTheme"
-      >
-        <svg v-if="!darkMode" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path
-            d="M20.1 15.6A8.3 8.3 0 0 1 8.4 3.9 8.3 8.3 0 1 0 20.1 15.6Z"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          />
-        </svg>
-        <svg v-else viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7" />
-          <path
-            d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-          />
-        </svg>
-      </button>
+      <svg class="header-wave" viewBox="0 0 1120 145" preserveAspectRatio="none" aria-hidden="true">
+        <path
+          class="header-wave-shadow"
+          d="M0 55 C 220 0, 390 10, 540 62 C 720 125, 920 130, 1120 55 L1120 145 L0 145 Z"
+        />
+        <path
+          class="header-wave-fill"
+          d="M0 48 C 220 -8, 390 4, 540 54 C 720 116, 920 122, 1120 48 L1120 145 L0 145 Z"
+        />
+      </svg>
+
+      <div class="header-nav-row">
+        <button
+          class="menu-toggle"
+          type="button"
+          :aria-expanded="menuOpen"
+          aria-label="Toggle navigation"
+          @click="menuOpen = !menuOpen"
+        >
+          <span></span><span></span>
+        </button>
+
+        <nav class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Main navigation">
+          <a
+            v-for="item in navigation"
+            :key="item.page"
+            :href="item.href"
+            :class="{ 'nav-active': page === item.page }"
+            :aria-current="page === item.page ? 'page' : undefined"
+            @click="menuOpen = false"
+          >
+            {{ item.label }}
+          </a>
+          <a class="nav-cta" :href="`${siteBase}contact.html`" @click="menuOpen = false">
+            Let’s talk <span aria-hidden="true">↗</span>
+          </a>
+        </nav>
+      </div>
     </header>
 
     <main>

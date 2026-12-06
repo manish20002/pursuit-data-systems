@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { immigrationServices } from '../data/services'
 
 const siteBase = import.meta.env.BASE_URL
 
@@ -107,6 +108,17 @@ const visibleProjects = computed(() =>
         </article>
       </TransitionGroup>
       <p class="portfolio-note">Service areas shown for illustration; each engagement is tailored to the business.</p>
+    </section>
+
+    <section class="immigration-services section-wrap" aria-labelledby="immigration-services-title">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> IMMIGRATION & VISA SUPPORT</div>
+      <h2 id="immigration-services-title">Support for every step forward.</h2>
+      <ul class="immigration-services-list">
+        <li v-for="(service, index) in immigrationServices" :key="service">
+          <span>{{ String(index + 1).padStart(2, '0') }}</span>
+          <strong>{{ service }}</strong>
+        </li>
+      </ul>
     </section>
 
     <section class="projects-cta">

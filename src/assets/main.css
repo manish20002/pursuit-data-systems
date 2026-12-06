@@ -8,8 +8,7 @@
   overflow: clip;
 }
 
-.section-wrap,
-.site-header {
+.section-wrap {
   width: min(1120px, calc(100% - 104px));
   margin-inline: auto;
 }
@@ -17,18 +16,88 @@
 .site-header {
   position: sticky;
   z-index: 20;
-  top: 12px;
+  top: 0;
+  width: 100%;
+  height: 220px;
+  margin-top: 0;
+  border: 0;
+  border-radius: 0 0 14px 14px;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.header-blue {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 142px;
   display: flex;
-  height: 70px;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 18px;
-  padding: 0 15px;
-  border: 1px solid var(--line);
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--surface) 94%, transparent);
-  backdrop-filter: blur(14px);
-  box-shadow: 0 5px 22px rgb(30 32 25 / 5%);
+  padding: 22px 34px 0;
+  border-radius: 0 0 14px 14px;
+  background:
+    linear-gradient(135deg, rgb(255 255 255 / 5%) 25%, transparent 25%) 0 0 / 8px 8px,
+    linear-gradient(315deg, rgb(255 255 255 / 4%) 25%, transparent 25%) 0 0 / 8px 8px,
+    #126dc1;
+  color: #fff;
+  box-shadow: 0 6px 18px rgb(18 109 193 / 12%);
+}
+
+.header-blue .brand {
+  position: relative;
+  z-index: 2;
+}
+
+.header-blue .brand-mark {
+  width: 54px;
+  height: 54px;
+  border: 2px solid rgb(255 255 255 / 85%);
+  border-radius: 50%;
+  background: #fff;
+}
+
+.company-details {
+  position: absolute;
+  top: 19px;
+  right: 82px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  color: #263a73;
+  text-align: right;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 12%);
+}
+
+.company-details strong {
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: 23px;
+  line-height: 1.15;
+  letter-spacing: 0.3px;
+}
+
+.company-details span {
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.header-wave {
+  position: absolute;
+  z-index: 1;
+  top: 42px;
+  left: 0;
+  width: 100%;
+  height: 145px;
+  pointer-events: none;
+}
+
+.header-wave-shadow {
+  fill: #26384a;
+}
+
+.header-wave-fill {
+  fill: #fff;
 }
 
 .brand {
@@ -57,6 +126,27 @@
 
 .brand-name > span {
   color: var(--blue);
+}
+
+.header-nav-row {
+  position: absolute;
+  z-index: 3;
+  right: 22px;
+  bottom: 16px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-blue .theme-toggle {
+  position: relative;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-color: rgb(255 255 255 / 35%);
+  background: rgb(255 255 255 / 14%);
+  color: #fff;
 }
 
 .main-nav {
@@ -1002,9 +1092,14 @@ h3 {
   }
 }
 
+@media (min-width: 1600px) {
+  .section-wrap {
+    width: min(1320px, calc(100% - 160px));
+  }
+}
+
 @media (max-width: 900px) {
-  .section-wrap,
-  .site-header {
+  .section-wrap {
     width: calc(100% - 64px);
   }
 
@@ -1047,9 +1142,46 @@ h3 {
 
 @media (max-width: 850px) {
   .site-header {
-    height: 64px;
-    padding: 0 11px;
-    border-radius: 12px;
+    width: 100%;
+    height: 150px;
+    padding: 0;
+    border-radius: 0 0 12px 12px;
+  }
+
+  .header-blue {
+    height: 96px;
+    padding: 14px 18px 0;
+  }
+
+  .header-blue .brand-mark {
+    width: 42px;
+    height: 42px;
+  }
+
+  .company-details {
+    top: 14px;
+    right: 64px;
+  }
+
+  .company-details strong {
+    max-width: 250px;
+    font-size: 14px;
+  }
+
+  .company-details span {
+    font-size: 10px;
+  }
+
+  .header-wave {
+    top: 14px;
+    height: 112px;
+  }
+
+  .header-nav-row {
+    right: 12px;
+    bottom: 11px;
+    left: 12px;
+    justify-content: flex-end;
   }
 
   .brand-mark {
@@ -1134,9 +1266,8 @@ h3 {
     scroll-padding-top: 70px;
   }
 
-  .section-wrap,
-  .site-header {
-    width: calc(100% - 38px);
+  .section-wrap {
+    width: calc(100% - 32px);
   }
 
   .hero {
@@ -1418,7 +1549,7 @@ h3 {
 
 .home-services-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
   margin-top: 30px;
 }
@@ -1484,6 +1615,11 @@ h3 {
   color: #527143;
 }
 
+.service-visa .home-service-icon {
+  background: color-mix(in srgb, var(--orange) 22%, transparent);
+  color: var(--orange);
+}
+
 .home-service-category {
   margin-bottom: 5px;
   color: var(--ink-muted);
@@ -1524,6 +1660,175 @@ h3 {
 
 .home-service-card:hover .home-service-link {
   color: var(--blue);
+}
+
+.home-clients {
+  padding: 66px 0 72px;
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.home-clients-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.home-clients-heading .eyebrow {
+  justify-content: center;
+}
+
+.home-clients-heading h2 {
+  margin: 12px 0 0;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 750;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+
+.home-clients-heading h2 span {
+  color: var(--blue);
+}
+
+.client-marquee-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.client-marquee-track,
+.client-marquee-group {
+  display: flex;
+  width: max-content;
+  align-items: center;
+}
+
+.client-marquee-track {
+  animation: client-marquee 32s linear infinite;
+}
+
+.client-marquee-viewport:hover .client-marquee-track {
+  animation-play-state: paused;
+}
+
+.client-marquee-group {
+  gap: 18px;
+  padding-right: 18px;
+}
+
+.client-marquee-card {
+  display: flex;
+  min-width: 260px;
+  min-height: 80px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 750;
+  letter-spacing: -0.3px;
+  white-space: nowrap;
+}
+
+.client-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--blue) 12%, var(--surface));
+  color: var(--blue);
+  font-size: 19px;
+}
+
+.client-details {
+  margin-top: 32px;
+}
+
+.about-client-section {
+  padding: 62px 0 74px;
+  border-block: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+
+.about-client-section .client-details {
+  margin-top: 22px;
+}
+
+.about-client-heading {
+  text-align: center;
+}
+
+.about-client-heading .eyebrow {
+  justify-content: center;
+}
+
+.about-client-heading h2 {
+  margin: 11px 0 0;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 750;
+  letter-spacing: -1.7px;
+}
+
+.about-client-heading h2 span {
+  color: var(--blue);
+}
+
+.client-details > h3 {
+  margin: 0 0 14px;
+  color: var(--ink-muted);
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+.client-details-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+}
+
+.client-details-card {
+  display: grid;
+  min-height: 76px;
+  align-content: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+
+.client-details-name {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.client-website-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 12px;
+}
+
+.client-website-links a {
+  color: var(--blue);
+}
+
+@keyframes client-marquee {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 .home-cta {
@@ -1662,7 +1967,7 @@ h3 {
 
 .about-work-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 15px;
   margin-top: 26px;
 }
@@ -1715,6 +2020,11 @@ h3 {
 .work-card-operations .work-icon {
   background: color-mix(in srgb, var(--green) 43%, transparent);
   color: #527143;
+}
+
+.work-card-visa .work-icon {
+  background: color-mix(in srgb, var(--orange) 22%, transparent);
+  color: var(--orange);
 }
 
 .work-category {
@@ -1971,6 +2281,49 @@ h3 {
   padding: 21px;
 }
 
+.immigration-services {
+  padding-bottom: 72px;
+}
+
+.immigration-services > h2 {
+  margin: 13px 0 23px;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.immigration-services-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.immigration-services-list > li {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 17px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.immigration-services-list > li > span {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.immigration-services-list > li > strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
 .project-card h2 {
   margin: 0 0 6px;
   font-size: 16px;
@@ -2197,11 +2550,23 @@ h3 {
 }
 
 @media (max-width: 900px) {
+  .home-services-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .about-work-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .projects-page-section .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .client-details-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .immigration-services-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -2257,6 +2622,29 @@ h3 {
   .home-services {
     padding-top: 61px;
     padding-bottom: 67px;
+  }
+
+  .home-clients {
+    padding: 52px 0 58px;
+  }
+
+  .client-details {
+    margin-top: 25px;
+  }
+
+  .about-client-section {
+    padding: 48px 0 56px;
+  }
+
+  .home-clients-heading {
+    margin-bottom: 22px;
+  }
+
+  .client-marquee-card {
+    min-width: 230px;
+    min-height: 72px;
+    padding: 12px 17px;
+    font-size: 14px;
   }
 
   .home-services-grid {
@@ -2384,6 +2772,14 @@ h3 {
     grid-template-columns: 1fr;
   }
 
+  .immigration-services {
+    padding-bottom: 56px;
+  }
+
+  .immigration-services-list {
+    grid-template-columns: 1fr;
+  }
+
   .projects-page-section .project-card {
     min-height: 245px;
   }
@@ -2397,5 +2793,46 @@ h3 {
     gap: 19px;
     padding-top: 26px;
     padding-bottom: 36px;
+  }
+}
+
+@media (max-width: 430px) {
+  .company-details {
+    right: 60px;
+    left: 64px;
+  }
+
+  .company-details strong {
+    font-size: clamp(11px, 3.8vw, 14px);
+  }
+
+  .company-details span {
+    font-size: 9px;
+  }
+
+  .hero-art {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .client-marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .client-marquee-group[aria-hidden='true'] {
+    display: none;
+  }
+
+  .client-marquee-track,
+  .client-marquee-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .client-marquee-group {
+    padding: 0 19px;
   }
 }

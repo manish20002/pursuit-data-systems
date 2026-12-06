@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import ClientDetails from '../components/ClientDetails.vue'
+import { clients } from '../data/clients'
+import { immigrationServices } from '../data/services'
+
 const siteBase = import.meta.env.BASE_URL
 </script>
 
@@ -65,7 +69,8 @@ const siteBase = import.meta.env.BASE_URL
         <div class="home-intro-copy">
           <p>
             Pursuit Data Systems India Private Limited brings technology, staffing and HR support,
-            and business operations together to help businesses meet their day-to-day needs.
+            business operations, and immigration and visa support together to help businesses meet
+            their day-to-day needs.
           </p>
           <a class="text-link" :href="`${siteBase}about.html`">More about Pursuit <span aria-hidden="true">↗</span></a>
         </div>
@@ -102,7 +107,38 @@ const siteBase = import.meta.env.BASE_URL
           <p>Business operations support for payroll and back-office work.</p>
           <span class="home-service-link">Explore services <span aria-hidden="true">↗</span></span>
         </a>
+        <a :href="`${siteBase}projects.html`" class="home-service-card service-visa">
+          <div class="home-service-top"><span class="home-service-icon">✦</span><span>04</span></div>
+          <span class="home-service-category">IMMIGRATION & VISA SUPPORT</span>
+          <h3>Immigration & visa services</h3>
+          <p>Support with {{ immigrationServices.join(', ') }}.</p>
+          <span class="home-service-link">Explore services <span aria-hidden="true">↗</span></span>
+        </a>
       </div>
+    </section>
+
+    <section class="home-clients" aria-labelledby="home-clients-title">
+      <div class="section-wrap">
+        <div class="home-clients-heading">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> OUR CLIENTS</div>
+          <h2 id="home-clients-title">Relationships built on <span>trust.</span></h2>
+        </div>
+      </div>
+      <div class="client-marquee-viewport" aria-label="Our clients">
+        <div class="client-marquee-track">
+          <div v-for="copy in 2" :key="copy" class="client-marquee-group" :aria-hidden="copy === 2">
+            <div
+              v-for="client in clients"
+              :key="client.name"
+              class="client-marquee-card"
+            >
+              <span class="client-mark" aria-hidden="true">{{ client.name.charAt(0) }}</span>
+              <span>{{ client.name }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ClientDetails />
     </section>
 
     <section class="home-cta">
