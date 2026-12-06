@@ -91,12 +91,20 @@
   height: 88px;
   pointer-events: none;
   transform-origin: center top;
-  animation: header-wave-motion 8s ease-in-out infinite alternate;
+  transition: transform 250ms ease-out;
+}
+
+.site-header.is-scrolling .header-wave {
+  animation: header-wave-motion 700ms ease-in-out infinite alternate;
 }
 
 @keyframes header-wave-motion {
+  from {
+    transform: translateY(-1px) scaleY(1);
+  }
+
   to {
-    transform: scaleY(1.02);
+    transform: translateY(2px) scaleY(1.035);
   }
 }
 
@@ -2841,9 +2849,10 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .header-wave {
+  .site-header.is-scrolling .header-wave {
     animation: none;
     transform: none;
+    transition: none;
   }
 
   .client-marquee-track {

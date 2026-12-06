@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AboutPage from './pages/AboutPage.vue'
 import ContactPage from './pages/ContactPage.vue'
 import HomePage from './pages/HomePage.vue'
@@ -31,11 +31,22 @@ const currentPage = computed(() => {
 
 const menuOpen = ref(false)
 const darkMode = ref(false)
+const isScrolling = ref(false)
+let scrollEndTimeout: number | undefined
 
 function setTheme() {
   darkMode.value = !darkMode.value
   document.documentElement.dataset.theme = darkMode.value ? 'dark' : 'light'
   localStorage.setItem('pursuit-theme', darkMode.value ? 'dark' : 'light')
+}
+
+function handleWindowScroll() {
+  isScrolling.value = true
+  window.clearTimeout(scrollEndTimeout)
+  scrollEndTimeout = window.setTimeout(() => {
+    isScrolling.value = false
+    scrollEndTimeout = undefined
+  }, 220)
 }
 
 onMounted(() => {
@@ -44,12 +55,18 @@ onMounted(() => {
     savedTheme === 'dark' ||
     (savedTheme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.dataset.theme = darkMode.value ? 'dark' : 'light'
+  window.addEventListener('scroll', handleWindowScroll, { passive: true })
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleWindowScroll)
+  window.clearTimeout(scrollEndTimeout)
 })
 </script>
 
 <template>
   <div class="site-shell">
-    <header class="site-header">
+    <header class="site-header" :class="{ 'is-scrolling': isScrolling }">
       <div class="header-blue">
         <a class="brand" :href="siteBase" aria-label="Pursuit Data Systems — home">
           <img :src="`${siteBase}logo_pursuit.jpeg`" alt="" class="brand-mark" />
