@@ -1150,7 +1150,15 @@ h3 {
 
   .header-blue {
     height: 96px;
-    padding: 14px 18px 0;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 12px 16px 0;
+  }
+
+  .header-blue .brand {
+    flex: 0 0 auto;
+    margin-top: 2px;
   }
 
   .header-blue .brand-mark {
@@ -1159,21 +1167,32 @@ h3 {
   }
 
   .company-details {
-    top: 14px;
-    right: 64px;
+    position: relative;
+    z-index: 2;
+    top: auto;
+    right: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin-top: 2px;
+    align-items: flex-start;
+    color: #fff;
+    text-align: left;
+    text-shadow: none;
   }
 
   .company-details strong {
-    max-width: 250px;
-    font-size: 14px;
+    max-width: none;
+    font-size: clamp(10px, 3.3vw, 14px);
+    letter-spacing: 0;
+    line-height: 1.15;
   }
 
   .company-details span {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .header-wave {
-    top: 14px;
+    top: 30px;
     height: 112px;
   }
 
@@ -1198,6 +1217,11 @@ h3 {
     width: 37px;
     height: 37px;
     margin-left: auto;
+  }
+
+  .header-blue .theme-toggle {
+    flex: 0 0 37px;
+    margin-left: 0;
   }
 
   .menu-toggle {
@@ -2797,13 +2821,8 @@ h3 {
 }
 
 @media (max-width: 430px) {
-  .company-details {
-    right: 60px;
-    left: 64px;
-  }
-
   .company-details strong {
-    font-size: clamp(11px, 3.8vw, 14px);
+    font-size: clamp(10px, 3.2vw, 12px);
   }
 
   .company-details span {
