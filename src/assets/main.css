@@ -1758,16 +1758,25 @@ h3 {
   white-space: nowrap;
 }
 
-.client-mark {
-  display: grid;
-  width: 42px;
-  height: 42px;
+.client-logo {
+  display: block;
   flex: 0 0 auto;
-  place-items: center;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--blue) 12%, var(--surface));
-  color: var(--blue);
-  font-size: 19px;
+  object-fit: contain;
+  border-radius: 5px;
+  background: #fff;
+}
+
+.client-logo-marquee {
+  width: 112px;
+  height: 44px;
+  padding: 4px 6px;
+}
+
+.client-logo-directory {
+  width: min(100%, 220px);
+  height: 60px;
+  padding: 4px 8px;
+  object-position: left center;
 }
 
 .client-details {

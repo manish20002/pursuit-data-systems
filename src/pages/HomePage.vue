@@ -132,7 +132,11 @@ const siteBase = import.meta.env.BASE_URL
               :key="client.name"
               class="client-marquee-card"
             >
-              <span class="client-mark" aria-hidden="true">{{ client.name.charAt(0) }}</span>
+              <img
+                class="client-logo client-logo-marquee"
+                :src="`${siteBase}logos-clients/${client.logo}`"
+                alt=""
+              />
               <span>{{ client.name }}</span>
             </div>
           </div>
