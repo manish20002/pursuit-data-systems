@@ -66,11 +66,11 @@ const visibleProjects = computed(() =>
 <template>
   <div>
     <section class="subpage-hero section-wrap">
-      <div class="eyebrow"><span class="eyebrow-dot"></span> OUR PROJECTS & SERVICES</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> OUR SERVICES</div>
       <h1>Practical ideas.<br /><span>Purposeful work.</span></h1>
       <p>
-        Explore the areas we work in. These are service examples, not a list of claimed client
-        projects. Every engagement is shaped around the business.
+        Explore the areas we work in. These are service examples, with every engagement
+        shaped around the business.
       </p>
     </section>
 

@@ -1034,7 +1034,7 @@ h3 {
 
 .contact-rule {
   height: 1px;
-  margin-bottom: 15px;
+  margin: 15px 0;
   background: var(--line);
 }
 
@@ -1051,6 +1051,17 @@ h3 {
   font-size: 14px;
   font-weight: 650;
   letter-spacing: 0.4px;
+}
+
+.contact-email {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contact-email:hover {
+  color: var(--blue);
 }
 
 .site-footer {
@@ -1073,6 +1084,23 @@ h3 {
   margin: 0;
   color: var(--ink-muted);
   font-size: 11px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.footer-nav a {
+  color: var(--ink-muted);
+  font-size: 11px;
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--blue);
 }
 
 .back-to-top {
@@ -2183,6 +2211,71 @@ h3 {
   letter-spacing: 0.4px;
 }
 
+.company-documents {
+  padding-top: 70px;
+  padding-bottom: 75px;
+}
+
+.company-documents > h2 {
+  margin: 15px 0 25px;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: clamp(29px, 4vw, 42px);
+  letter-spacing: -1.5px;
+}
+
+.company-documents > h2 span {
+  color: var(--blue);
+}
+
+.company-documents-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.company-document {
+  display: flex;
+  min-height: 120px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.company-document h3 {
+  margin: 0;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.company-document-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.company-document-actions .button {
+  padding: 10px 13px;
+  font-size: 11px;
+}
+
+.company-document-download {
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.company-document-download:hover {
+  text-decoration: underline;
+}
+
 .directors-section {
   padding: 66px 0 74px;
   border-top: 1px solid var(--line);
@@ -2465,6 +2558,38 @@ h3 {
   border-radius: 10px;
   background: var(--surface);
   box-shadow: var(--shadow);
+}
+
+.contact-backend-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 25px;
+  border: 1px solid color-mix(in srgb, #bf5049 35%, var(--line));
+  border-radius: 10px;
+  background: color-mix(in srgb, #bf5049 5%, var(--surface));
+  box-shadow: var(--shadow);
+}
+
+.contact-backend-error > span {
+  color: #bf5049;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.contact-backend-error h3 {
+  margin: 0;
+  font-family: Manrope, 'DM Sans', sans-serif;
+  font-size: 23px;
+  letter-spacing: -0.5px;
+}
+
+.contact-backend-error p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
 }
 
 .form-setup-note {
@@ -2770,6 +2895,20 @@ h3 {
 
   .about-registration > strong {
     font-size: 11px;
+  }
+
+  .company-documents {
+    padding-top: 52px;
+    padding-bottom: 58px;
+  }
+
+  .company-documents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .company-document {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .directors-section {

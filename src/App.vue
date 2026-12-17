@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AboutPage from './pages/AboutPage.vue'
+import CompanyProfilePage from './pages/CompanyProfilePage.vue'
 import ContactPage from './pages/ContactPage.vue'
 import HomePage from './pages/HomePage.vue'
 import ProjectsPage from './pages/ProjectsPage.vue'
@@ -10,13 +11,15 @@ const siteBase = import.meta.env.BASE_URL
 const navigation = [
   { label: 'Home', href: siteBase, page: 'home' },
   { label: 'About us', href: `${siteBase}about.html`, page: 'about' },
-  { label: 'Projects', href: `${siteBase}projects.html`, page: 'projects' },
+  { label: 'Company Profile', href: `${siteBase}company-profile.html`, page: 'company-profile' },
+  { label: 'Services', href: `${siteBase}projects.html`, page: 'projects' },
   { label: 'Contact us', href: `${siteBase}contact.html`, page: 'contact' },
 ]
 
 const page = computed(() => {
   const path = window.location.pathname.toLowerCase()
   if (path.endsWith('/about.html')) return 'about'
+  if (path.endsWith('/company-profile.html')) return 'company-profile'
   if (path.endsWith('/projects.html')) return 'projects'
   if (path.endsWith('/contact.html')) return 'contact'
   return 'home'
@@ -24,6 +27,7 @@ const page = computed(() => {
 
 const currentPage = computed(() => {
   if (page.value === 'about') return AboutPage
+  if (page.value === 'company-profile') return CompanyProfilePage
   if (page.value === 'projects') return ProjectsPage
   if (page.value === 'contact') return ContactPage
   return HomePage
@@ -154,6 +158,11 @@ onUnmounted(() => {
           <span class="brand-name">Pursuit Data Systems<span>.</span></span>
         </a>
         <p>Better business, by design.</p>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a v-for="item in navigation" :key="item.page" :href="item.href">
+            {{ item.label }}
+          </a>
+        </nav>
         <a class="back-to-top" :href="siteBase">Back to home ↑</a>
       </div>
       <div class="section-wrap footer-bottom">

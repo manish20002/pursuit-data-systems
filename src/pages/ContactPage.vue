@@ -4,7 +4,8 @@ import { ref } from 'vue'
 const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT?.trim() ?? ''
 const isSending = ref(false)
 const statusMessage = ref('')
-const statusKind = ref<'success' | 'error'>('success')
+const backendFailure = ref<{ code: string; message: string } | null>(null)
+const contactEmail = 'sanjeev@pursuitdatasystems.in'
 
 async function submitMessage(event: SubmitEvent) {
   const form = event.currentTarget
@@ -12,23 +13,34 @@ async function submitMessage(event: SubmitEvent) {
     throw new TypeError('Expected the contact form to submit this message.')
   }
 
-  if (!contactEndpoint) {
-    statusKind.value = 'error'
-    statusMessage.value = 'Message delivery is not configured. Your message has not been sent or saved.'
-    return
-  }
-
   const values = new FormData(form)
   const message = {
-    name: values.get('name'),
-    email: values.get('email'),
-    company: values.get('company'),
-    service: values.get('service'),
-    message: values.get('message'),
+    name: String(values.get('name') ?? ''),
+    email: String(values.get('email') ?? ''),
+    company: String(values.get('company') ?? ''),
+    service: String(values.get('service') ?? ''),
+    message: String(values.get('message') ?? ''),
+  }
+
+  if (!contactEndpoint) {
+    const subject = `Website enquiry - ${message.service}`
+    const body = [
+      `Name: ${message.name}`,
+      `Email: ${message.email}`,
+      `Company: ${message.company || 'Not provided'}`,
+      `Service: ${message.service}`,
+      '',
+      message.message,
+    ].join('\n')
+
+    statusMessage.value = 'Opening your email application to send this enquiry.'
+    window.location.href = `mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    return
   }
 
   isSending.value = true
   statusMessage.value = ''
+  backendFailure.value = null
 
   try {
     const response = await fetch(contactEndpoint, {
@@ -38,18 +50,24 @@ async function submitMessage(event: SubmitEvent) {
     })
 
     if (!response.ok) {
-      statusKind.value = 'error'
-      statusMessage.value = `We couldn't send your message (error ${response.status}). Please try again later.`
+      backendFailure.value = {
+        code: `HTTP ${response.status}`,
+        message:
+          response.status === 404
+            ? 'The messaging endpoint could not be found. Your enquiry was not sent.'
+            : `The messaging service returned an error. Your enquiry was not sent.`,
+      }
       return
     }
 
     form.reset()
-    statusKind.value = 'success'
     statusMessage.value = 'Thanks for getting in touch. Your message has been sent.'
   } catch (error) {
     if (!(error instanceof TypeError)) throw error
-    statusKind.value = 'error'
-    statusMessage.value = 'We could not reach the messaging service. Please try again later.'
+    backendFailure.value = {
+      code: 'SERVICE UNAVAILABLE',
+      message: 'We could not reach the messaging service. Your enquiry was not sent.',
+    }
   } finally {
     isSending.value = false
   }
@@ -93,6 +111,10 @@ async function submitMessage(event: SubmitEvent) {
             Hyderabad, Telangana 500080<br />
             India
           </address>
+          <span class="contact-label">EMAIL</span>
+          <a class="contact-email" href="mailto:sanjeev@pursuitdatasystems.in">sanjeev@pursuitdatasystems.in</a>
+          <span class="contact-label">FINANCE</span>
+          <a class="contact-email" href="mailto:finance@pursuitdatasystems.in">finance@pursuitdatasystems.in</a>
           <div class="contact-rule"></div>
           <span class="contact-label">CORPORATE IDENTITY NUMBER</span>
           <strong class="contact-cin">U72900TG2016PTC113454</strong>
@@ -111,15 +133,20 @@ async function submitMessage(event: SubmitEvent) {
           </p>
         </div>
 
-        <form class="contact-message-form" @submit.prevent="submitMessage">
-          <div
-            v-if="!contactEndpoint"
-            class="form-setup-note"
-            role="status"
-          >
-            Message delivery is not connected yet. This preview does not send or save submissions.
-          </div>
+        <div v-if="backendFailure" class="contact-backend-error" role="alert" aria-live="assertive">
+          <span>MESSAGE DELIVERY ERROR · {{ backendFailure.code }}</span>
+          <h3>We couldn’t send your message.</h3>
+          <p>{{ backendFailure.message }}</p>
+          <button class="button button-dark" type="button" @click="backendFailure = null">
+            Return to form
+          </button>
+        </div>
 
+        <form
+          v-show="!backendFailure"
+          class="contact-message-form"
+          @submit.prevent="submitMessage"
+        >
           <div class="form-field-grid">
             <label class="form-field">
               <span>Your name</span>
@@ -167,18 +194,16 @@ async function submitMessage(event: SubmitEvent) {
           </label>
 
           <div class="form-submit-row">
-            <button class="button button-dark" type="submit" :disabled="!contactEndpoint || isSending">
+            <button class="button button-dark" type="submit" :disabled="isSending">
               {{ isSending ? 'Sending…' : 'Send enquiry' }}
               <span aria-hidden="true">↗</span>
             </button>
-            <span v-if="!contactEndpoint" class="form-submit-hint">Available after setup</span>
           </div>
 
           <p
             v-if="statusMessage"
-            class="form-status"
-            :class="`form-status-${statusKind}`"
-            :role="statusKind === 'error' ? 'alert' : 'status'"
+            class="form-status form-status-success"
+            role="status"
             aria-live="polite"
           >
             {{ statusMessage }}
