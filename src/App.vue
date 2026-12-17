@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import AboutPage from './pages/AboutPage.vue'
+import CareersPage from './pages/CareersPage.vue'
 import CompanyProfilePage from './pages/CompanyProfilePage.vue'
 import ContactPage from './pages/ContactPage.vue'
 import HomePage from './pages/HomePage.vue'
@@ -13,6 +14,7 @@ const navigation = [
   { label: 'About us', href: `${siteBase}about.html`, page: 'about' },
   { label: 'Company Profile', href: `${siteBase}company-profile.html`, page: 'company-profile' },
   { label: 'Services', href: `${siteBase}projects.html`, page: 'projects' },
+  { label: 'Careers', href: `${siteBase}careers.html`, page: 'careers' },
   { label: 'Contact us', href: `${siteBase}contact.html`, page: 'contact' },
 ]
 
@@ -21,12 +23,14 @@ const page = computed(() => {
   if (path.endsWith('/about.html')) return 'about'
   if (path.endsWith('/company-profile.html')) return 'company-profile'
   if (path.endsWith('/projects.html')) return 'projects'
+  if (path.endsWith('/careers.html')) return 'careers'
   if (path.endsWith('/contact.html')) return 'contact'
   return 'home'
 })
 
 const currentPage = computed(() => {
   if (page.value === 'about') return AboutPage
+  if (page.value === 'careers') return CareersPage
   if (page.value === 'company-profile') return CompanyProfilePage
   if (page.value === 'projects') return ProjectsPage
   if (page.value === 'contact') return ContactPage

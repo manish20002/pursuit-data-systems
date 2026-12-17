@@ -115,6 +115,10 @@ async function submitMessage(event: SubmitEvent) {
           <a class="contact-email" href="mailto:sanjeev@pursuitdatasystems.in">sanjeev@pursuitdatasystems.in</a>
           <span class="contact-label">FINANCE</span>
           <a class="contact-email" href="mailto:finance@pursuitdatasystems.in">finance@pursuitdatasystems.in</a>
+          <span class="contact-label">NEETA</span>
+          <a class="contact-email" href="mailto:neeta@pursuitdatasystems.in">neeta@pursuitdatasystems.in</a>
+          <span class="contact-label">HR</span>
+          <a class="contact-email" href="mailto:hr@pursuitdatasystems.in">hr@pursuitdatasystems.in</a>
           <div class="contact-rule"></div>
           <span class="contact-label">CORPORATE IDENTITY NUMBER</span>
           <strong class="contact-cin">U72900TG2016PTC113454</strong>

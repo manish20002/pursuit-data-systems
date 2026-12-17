@@ -13,6 +13,7 @@ export default defineConfig({
         home: fileURLToPath(new URL('./index.html', import.meta.url)),
         about: fileURLToPath(new URL('./about.html', import.meta.url)),
         companyProfile: fileURLToPath(new URL('./company-profile.html', import.meta.url)),
+        careers: fileURLToPath(new URL('./careers.html', import.meta.url)),
         projects: fileURLToPath(new URL('./projects.html', import.meta.url)),
         contact: fileURLToPath(new URL('./contact.html', import.meta.url)),
       },

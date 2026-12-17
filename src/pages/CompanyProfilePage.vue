@@ -2,7 +2,7 @@
 const siteBase = import.meta.env.BASE_URL
 
 const companyDocuments = [
-  { title: 'Company Profile', file: 'Pursuit Data Systems Private Limited — Company Profile.pdf' },
+  { title: 'Company Profile', file: 'Pursuit Data Systems Private Limited — Company Profile_updated.pdf' },
   { title: 'Memorandum of Association', file: 'MOA.pdf' },
   { title: 'Articles of Association', file: 'AOA.pdf' },
   { title: 'Shareholding Certificate (31 March 2024)', file: 'Shareholding certificate_31.03.2024.pdf' },
