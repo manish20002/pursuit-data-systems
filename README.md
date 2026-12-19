@@ -36,3 +36,14 @@ npm run build
 The default build uses the domain root (`/`), which is suitable for Hostinger and custom domains. Keep `index.html`, the other `.html` pages, `assets/`, `company profile/`, and `logos-clients/` at the root of `public_html/`; do not upload the `dist` directory as a nested folder.
 
 The contact form opens an email to the listed contact address when `VITE_CONTACT_ENDPOINT` is unset. To send submissions to a backend instead, configure that variable before building. GitHub Pages with a custom domain uses `/` as its base path and requires `public/CNAME` to be included in the deployed artifact; if using the default `github.io` repository URL instead, set `VITE_BASE_PATH` to `/pursuit-data-systems/` in the workflow.
+
+## Search engine indexing
+
+The deployed site includes `robots.txt` and `sitemap.xml` at the domain root, plus a canonical URL on each HTML page. After deploying a build:
+
+1. Verify ownership of `https://pursuitdatasystems.in/` in [Google Search Console](https://search.google.com/search-console/) (a DNS verification record is a good choice).
+2. In Search Console, submit `https://pursuitdatasystems.in/sitemap.xml`.
+3. Use URL Inspection to test the homepage and important pages, then request indexing for them.
+4. Confirm the deployed files are reachable at `https://pursuitdatasystems.in/robots.txt` and `https://pursuitdatasystems.in/sitemap.xml`.
+
+Submitting a sitemap or requesting indexing asks Google to crawl the pages; it does not guarantee when or whether they will appear in search results.
